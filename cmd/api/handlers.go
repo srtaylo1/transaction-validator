@@ -5,7 +5,7 @@ import (
 	"net/http"
 )
 
-func ValidateTransaction(w http.ResponseWriter, r *http.Request){
+func ValidateTransaction(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusNotImplemented)
 	fmt.Println("Method Not Implemented...")
 }

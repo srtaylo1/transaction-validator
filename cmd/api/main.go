@@ -7,19 +7,18 @@ import (
 )
 
 type Application struct {
-
 }
 
-func main(){
+func main() {
 
 	app := Application{}
 	server := &http.Server{
-		Addr: "8080",
-		Handler: app.getRoutes(),
-		ReadTimeout: 5 * time.Second,
-		IdleTimeout: 10 * time.Second,
+		Addr:         "8080",
+		Handler:      app.getRoutes(),
+		ReadTimeout:  5 * time.Second,
+		IdleTimeout:  10 * time.Second,
 		WriteTimeout: 10 * time.Second,
 	}
 
-	log.Fatal(server.ListenAndServe())
+	log.Fatal(server.ListenAndServe(), "Starting to listen on port 8080...")
 }
