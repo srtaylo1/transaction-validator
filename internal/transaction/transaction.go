@@ -7,5 +7,5 @@ type Transaction struct {
 	Currency      string `json:"currency"`
 	Type          string `json:"type"`
 	Timestamp     string `json:"timestamp"`
-	Description   string `json:"description"`
+	Description   string `json:"description,omitempty"`
 }

@@ -7,12 +7,13 @@ import (
 	"net/http"
 
 	"github.com/srtaylo1/transaction-validator/internal/transaction"
+	"github.com/srtaylo1/transaction-validator/internal/validator"
 )
 
 func ValidateTransaction(w http.ResponseWriter, r *http.Request) {
 	mediaType, _, err := mime.ParseMediaType(r.Header.Get("Content-Type"))
 	if err != nil || mediaType != "application/json" {
-		http.Error(w, "Content-Type must be application/json", http.StatusUnsupportedMediaType)
+		http.Error(w, "	Unsupported content type", http.StatusUnsupportedMediaType)
 		return
 	}
 	var transactionRequest transaction.Transaction
@@ -24,12 +25,10 @@ func ValidateTransaction(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	err = json.NewEncoder(w).Encode(transactionRequest)
-
-	if err != nil {
-		w.WriteHeader(http.StatusInternalServerError)
-		fmt.Fprintln(w, "Unable to respond")
-		return
+	if isValid, errs := validator.Validate(transactionRequest); errs != nil {
+		ErrorResponse(w, isValid, errs)
+	} else {
+		SuccessfulResponse(w, isValid, transactionRequest.TransactionId)
 	}
 
 }
